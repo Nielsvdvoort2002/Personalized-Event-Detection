@@ -1,6 +1,4 @@
-# Personalised Early Warning from ICU Waveforms
-
-> *Can a model that knows your normal heartbeat catch deterioration earlier than one that only knows what's normal for everyone?*
+# Personalised Time-Series Learning
 
 This repository contains the code for a thesis investigating **personalised feature construction** from continuous ECG waveforms in the ICU, applied to early prediction of sepsis, and in-hospital mortality using the MIMIC-III Waveform Database.
 
@@ -8,7 +6,7 @@ This repository contains the code for a thesis investigating **personalised feat
 
 ## The Core Idea
 
-Standard early warning scores (MEWS, CART) flag deterioration by comparing a patient's vitals to population thresholds. A heart rate of 50 bpm triggers an alert for everyone equally. But a patient whose resting heart rate has been 40 bpm all week is a very different clinical picture from one who just spiked from 70.
+Many time-series prediction models flag deterioration by comparing to other time-series only, ignoring personal patterns that can be learned from individual time-series. These patient-invariant models for example flag heart rates of 50 bpm for everyone equally, not taking into account a person's baseline heart rate. But a patient whose resting heart rate has been 40 bpm all week is a very different clinical picture from one who just spiked from 70.
 
 This project asks: **what if we build features that capture deviation from each patient's own baseline**, updated continuously throughout their ICU stay?
 
@@ -26,7 +24,10 @@ The best performing per patient baseline setting is a sliding history window com
 
 ## Key Result
 
-Personalised features consistently outperform a population-level baseline across all window sizes, with performance increasing as the model accumulates more patient history:
+The trends of these personalized features is visualized for a single patient with mortality at the end of their stay:
+![Personalized feature trend for individual patient](figures/personalizedfeats.png)
+
+Personalised features consistently outperform only using global features across different baseline settings:
 
 ![Sepsis XGBoost results across sliding window sizes](figures/sepsisexp1.png)
 ![Mortality XGBoost results across sliding window sizes](figures/morexp1.png)
@@ -43,9 +44,9 @@ The results of experiments are shown in the ipynb files.
 ├── figures/                    # Output figures and plots
 │
 ├── labels.ipynb                # Derives cardiac arrest, mortality, and sepsis-3 labels
-├── process_data.ipynb          # Merges windows, assigns labels, and filters patients into usable data
+├── process_data.ipynb          # Merges windows, assigns labels, and filters patients into a usable dataframe
 ├── check.ipynb                 # Validates DAIC job outputs, tracks unprocessed segments
-├── distributions.ipynb         # Exploratory feature distribution analysis
+├── distributions.ipynb         # Exploratory personalized vs global feature distribution analysis
 ├── visualize_features.ipynb    # Per-patient feature trajectory visualisation
 ├── shap.ipynb                  # SHAP-based feature importance across CV folds
 ├── IMEWS.ipynb                 # Approach to individualize MEWS and compare on cardiac arrest prediction
