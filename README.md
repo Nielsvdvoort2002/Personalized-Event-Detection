@@ -2,6 +2,8 @@
 
 This repository contains the code for a thesis investigating **personalised feature construction** from continuous ECG waveforms in the ICU, applied to early prediction of sepsis, and in-hospital mortality using the MIMIC-III Waveform Database.
 
+Improved AUROC in sepsis prediction from 0.72 to 0.81.
+
 ---
 
 ## The Core Idea
